@@ -1,0 +1,211 @@
+/* --- Core Layout --- */
+body {
+  background-color: #f0e6f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* --- Floating Background --- */
+.floating-background {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.floating-particle {
+  position: absolute;
+  bottom: -20px;
+  background-color: #ffb6c1;
+  border-radius: 50% 0 50% 50%;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* --- Envelope & Pocket --- */
+.envlope-wrapper {
+  height: 380px;
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+}
+
+#envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background-color: #d9534f;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.front {
+  position: absolute;
+  width: 0; height: 0; z-index: 3;
+}
+
+.flap {
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 98px solid #d9534f;
+  transform-origin: top;
+  z-index: 5;
+}
+
+.pocket {
+  border-left: 140px solid #f5a3a2;
+  border-right: 140px solid #f5a3a2;
+  border-bottom: 90px solid #ff6f61;
+  border-top: 90px solid transparent;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  z-index: 4;
+}
+
+/* --- Letter & Polaroid Fixes --- */
+.letter {
+  position: absolute;
+  background-color: #fff;
+  width: 90%;
+  left: 5%;
+  height: 100%; 
+  top: 5%;
+  border-radius: 6px;
+  box-shadow: 0 2px 26px rgba(0, 0, 0, 0.12);
+  font-family: "Dancing Script", cursive;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 15px 10px;
+  box-sizing: border-box;
+}
+
+.polaroid {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: white;
+  padding: 4px 4px 12px 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transform: rotate(6deg);
+  width: 65px; 
+  z-index: 10;
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Word Spacing & Typography --- */
+.words {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  color: #7d2a28;
+  margin: 10px 0; /* Balanced vertical margin */
+  box-sizing: border-box;
+}
+
+.words.line1 {
+  text-align: left;
+  font-size: 0.95rem;
+  width: 50%; 
+  margin-top: 0;
+}
+
+.words.line2 { 
+  font-size: 1.05rem; 
+  margin-top: 15px;
+  padding-right: 30px; /* Keeps "mundo" clear of photo */
+}
+
+.words.line3 { 
+  font-size: 1rem;
+  padding-right: 10px;
+}
+
+.words.line4 {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #d9534f;
+  margin-top: 15px; 
+}
+
+/* --- Animations --- */
+.open .flap {
+  transform: rotateX(180deg);
+  transition: transform 0.4s ease;
+  z-index: 1;
+}
+
+.open .letter {
+  /* Lifted significantly more so the bottom line clears the pocket */
+  transform: translateY(-150px); 
+  transition: transform 0.4s 0.6s ease;
+  z-index: 2;
+}
+
+.confetti {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: #ff5fa2; transform: rotate(45deg);
+  animation: confettiPop 1.8s ease-out forwards;
+}
+
+@keyframes confettiPop {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+  100% { transform: translate(var(--x), -200px) scale(1); opacity: 0; }
+}
+
+/* --- Success Screen --- */
+#success-screen {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(255, 230, 230, 0.95);
+  z-index: 10000;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: 'Dancing Script', cursive;
+  padding: 20px;
+}
+
+.success-message h1 { font-size: 3rem; color: #d9534f; }
+.success-message p { font-size: 1.5rem; color: #7d2a28; }
+
+/* --- Buttons --- */
+.reset { text-align: center; margin-top: 20px; }
+.reset button {
+  font-weight: 800; background: white; border: 2px solid #d9534f;
+  border-radius: 4px; color: #d9534f; padding: 10px 20px; cursor: pointer;
+  font-family: sans-serif; text-transform: uppercase;
+}
+
+#yes-btn { background: #d9534f !important; color: white !important; margin-right: 15px; }
+
+/* --- Mobile Fixes --- */
+@media (max-width: 480px) {
+  #envelope { width: 240px; height: 160px; }
+  .flap, .pocket { border-left-width: 120px; border-right-width: 120px; }
+  .polaroid { width: 60px; }
+  .words { margin: 6px 0; }
+  .words.line1 { font-size: 0.85rem; }
+  .words.line2 { font-size: 0.95rem; padding-right: 20px; }
+  .words.line3 { font-size: 0.85rem; }
+  .words.line4 { font-size: 1.1rem; }
+  /* Adjusted for mobile screens */
+  .open .letter { transform: translateY(-130px); }
+}
